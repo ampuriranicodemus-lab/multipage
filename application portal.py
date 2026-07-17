@@ -7,7 +7,7 @@
 # sample code for building multi page apps
 import streamlit as st
 import pandas as pd
-import streamlit as st
+
 from datetime import datetime
 #page home 
 def home_page():
@@ -33,12 +33,12 @@ def apply_page():
         # personal information 
         st.subheader('Personal Information')
         full_name=st.text_input('Full name',placeholder='John Doe')
-        email=st.test_input('Email address',placeholder='doejohn@gmail.com')
+        email=st.text_input('Email address',placeholder='doejohn@gmail.com')
         phone=st.text_input('Phone number',placeholder='eg +256...')
         
         #jo details
         st.subheader('Job Information ')
-        position=st.select_box('Position Appliled for',['Software Engineer','Data Analyst'])
+        position=st.selectbox('Position Appliled for',['Software Engineer','Data Analyst'])
         experience=st.slider('Years of experience',0,20,2)
         
         # application details
@@ -60,10 +60,10 @@ def apply_page():
                 st.warning('Please confirm the terms to sunmit')
             else:
                 # save to session state(temporary storage)
-                if 'applications' not in session_state:
+                if 'applications' not in st.session_state:
                     st.session_state.applications=[]
                 st.session_state.applications.append({
-                    'name':name,
+                    'name':full_name,
                     'email':email,
                     'phone':phone,
                     'position':position,
@@ -73,7 +73,7 @@ def apply_page():
                     
                 })
                 st.success(f'Application submitted success fully for {full_name} !')
-                st.ballons()# Fun celebration if submitted  sucessfully
+                st.balloons()# Fun celebration if submitted  sucessfully
     #admin page , page three, view all applications 
 def page_admin():
     '''Display  the admin dash board with all the applications'''
@@ -83,23 +83,23 @@ def page_admin():
     if password=='admin123':
         st.success('Access Granted')
         # check if we have any applications
-    if 'applications' not in st.session_state or not st.session_state.applications:
-        st.warning('No applications submitted yet')
-        return
-        # convert to datafrsme for display
-    df=pd.DataFrame(st.session_state.applications)
-    st.subheader(f'Total applications:\n {len(df)}')
+        if 'applications' not in st.session_state or not st.session_state.applications:
+            st.warning('No applications submitted yet')
+            return
+        # convert to dataframe for display
+        df=pd.DataFrame(st.session_state.applications)
+        st.subheader(f'Total applications:\n {len(df)}')
         # display an interactive table
-    st.dataframe(df,use_container_with=True)
+        st.dataframe(df,use_container_width=True)
         # download csv
-    csv=df.to_csv(index=False)
-    st.download_button(label='Download all as CSV',data=csv,file_name='Applications',mime='text/csv')
+        csv=df.to_csv(index=False)
+        st.download_button(label='Download all as CSV',data=csv,file_name='Applications',mime='text/csv')
         
         # individual view
-    st.subheader('View Individual')
-    selected=st.select_box('Seleced applicant',df['name'].tolist())
-    row=df[df['name']==selected].iloc[0]
-    st.json(row.to_dict())
+        st.subheader('View Individual')
+        selected=st.select_box('Seleced applicant',df['name'].tolist())
+        row=df[df['name']==selected].iloc[0]
+        st.json(row.to_dict())
     
             
             
@@ -109,8 +109,8 @@ def page_about():
     st.mark_down('''This is a company application portal , designed to promote efficiency , transparency and fairnesss in the application process''')
     st.divider()
     st.caption(f' App version 1.0| last updated: {datetime.now()} ')
-    'Designed by Mastermind technologies '
-    'copyright 2026'
+    st.write('Designed by Mastermind technologies ')
+    ('copyright 2026')
     
     #Navigation     
 home_page=st.Page(home_page,title='Home')
