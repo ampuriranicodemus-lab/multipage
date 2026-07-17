@@ -7,7 +7,7 @@
 # sample code for building multi page apps
 import streamlit as st
 import pandas as pd
-
+import sys
 from datetime import datetime
 #page home 
 def home_page():
@@ -97,9 +97,12 @@ def page_admin():
         
         # individual view
         st.subheader('View Individual')
-        selected=st.select_box('Seleced applicant',df['name'].tolist())
+        selected=st.selectbox('Seleced applicant',df['name'].tolist())
         row=df[df['name']==selected].iloc[0]
         st.json(row.to_dict())
+    else:
+        st.warning('Access denied')
+        sys.exit('Enter the right password to access the applications')
 # ---------------- About Page ----------------
 def page_about():
     st.title("About This App")
