@@ -47,7 +47,7 @@ def apply_page():
         cv_upload=st.file_uploader('Upload your hand written  CV in pdf format')
         # terms and submit
         
-        agree=st.checkbox('I confirm that all the informato given above is True')
+        agree=st.checkbox('I confirm that all the information given above is True')
         if agree:
             st.caption(' False Information if discovered may lead to IMMEDIATE DISQAULIFICATION,or revocking of the job if already given')
         # submit button the form inside the         
